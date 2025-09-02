@@ -55,11 +55,11 @@ resource "azurerm_network_security_group" "nsg" {
 
 # NSG Rules
 resource "azurerm_network_security_rule" "http" {
-  name                       = var.nsg_rule_http
-  priority                   = 100
-  direction                  = "Inbound"
-  access                     = "Allow"
-  protocol                   = "Tcp"
+  name                        = var.nsg_rule_http
+  priority                    = 100
+  direction                   = "Inbound"
+  access                      = "Allow"
+  protocol                    = "Tcp"
   source_port_range           = "*"
   destination_port_range      = "80"
   source_address_prefix       = "*"
@@ -69,11 +69,11 @@ resource "azurerm_network_security_rule" "http" {
 }
 
 resource "azurerm_network_security_rule" "ssh" {
-  name                       = var.nsg_rule_ssh
-  priority                   = 110
-  direction                  = "Inbound"
-  access                     = "Allow"
-  protocol                   = "Tcp"
+  name                        = var.nsg_rule_ssh
+  priority                    = 110
+  direction                   = "Inbound"
+  access                      = "Allow"
+  protocol                    = "Tcp"
   source_port_range           = "*"
   destination_port_range      = "22"
   source_address_prefix       = "*"
@@ -115,6 +115,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
   admin_username        = var.vm_admin_username
   admin_password        = var.vm_password
   network_interface_ids = [azurerm_network_interface.nic.id]
+  disable_password_authentication = false
 
   os_disk {
     caching              = "ReadWrite"
