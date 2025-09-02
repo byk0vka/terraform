@@ -55,11 +55,11 @@ resource "azurerm_network_security_group" "nsg" {
 
 # NSG Rules
 resource "azurerm_network_security_rule" "http" {
-  name                        = var.nsg_rule_http
-  priority                    = 100
-  direction                   = "Inbound"
-  access                      = "Allow"
-  protocol                    = "Tcp"
+  name                       = var.nsg_rule_http
+  priority                   = 100
+  direction                  = "Inbound"
+  access                     = "Allow"
+  protocol                   = "Tcp"
   source_port_range           = "*"
   destination_port_range      = "80"
   source_address_prefix       = "*"
@@ -69,11 +69,11 @@ resource "azurerm_network_security_rule" "http" {
 }
 
 resource "azurerm_network_security_rule" "ssh" {
-  name                        = var.nsg_rule_ssh
-  priority                    = 110
-  direction                   = "Inbound"
-  access                      = "Allow"
-  protocol                    = "Tcp"
+  name                       = var.nsg_rule_ssh
+  priority                   = 110
+  direction                  = "Inbound"
+  access                     = "Allow"
+  protocol                   = "Tcp"
   source_port_range           = "*"
   destination_port_range      = "22"
   source_address_prefix       = "*"
@@ -100,7 +100,7 @@ resource "azurerm_network_interface" "nic" {
   }
 }
 
-# Associate NSG to NIC
+# NSG to NIC
 resource "azurerm_network_interface_security_group_association" "nsg_assoc" {
   network_interface_id      = azurerm_network_interface.nic.id
   network_security_group_id = azurerm_network_security_group.nsg.id
