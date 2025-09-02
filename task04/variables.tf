@@ -68,6 +68,12 @@ variable "vm_admin_username" {
   type        = string
 }
 
+variable "vm_password" {
+  description = "mv password"
+  type        = string
+  sensitive   = true
+}
+
 variable "ipconfig_name" {
   description = "ipconfig name"
   type        = string
