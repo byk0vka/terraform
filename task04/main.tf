@@ -124,8 +124,8 @@ resource "azurerm_linux_virtual_machine" "vm" {
 
   source_image_reference {
     publisher = "Canonical"
-    offer     = "0001-com-ubuntu-server-jammy"
-    sku       = "24_04-lts"
+    offer     = "UbuntuServer"
+    sku       = "24_04-lts-gen2"
     version   = "latest"
   }
 
