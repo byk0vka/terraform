@@ -108,13 +108,13 @@ resource "azurerm_network_interface_security_group_association" "nsg_assoc" {
 
 # Linux VM
 resource "azurerm_linux_virtual_machine" "vm" {
-  name                  = var.vm_name
-  resource_group_name   = azurerm_resource_group.rg.name
-  location              = azurerm_resource_group.rg.location
-  size                  = var.vm_SKU
-  admin_username        = var.vm_admin_username
-  admin_password        = var.vm_password
-  network_interface_ids = [azurerm_network_interface.nic.id]
+  name                            = var.vm_name
+  resource_group_name             = azurerm_resource_group.rg.name
+  location                        = azurerm_resource_group.rg.location
+  size                            = var.vm_SKU
+  admin_username                  = var.vm_admin_username
+  admin_password                  = var.vm_password
+  network_interface_ids           = [azurerm_network_interface.nic.id]
   disable_password_authentication = false
 
   os_disk {
