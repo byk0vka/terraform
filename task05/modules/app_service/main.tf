@@ -10,7 +10,7 @@ resource "azurerm_windows_web_app" "this" {
   location            = var.location
   resource_group_name = var.resource_group_name
   service_plan_id     = var.service_plan_id
-  https_only          = true
+  https_only          = false
 
   site_config {
     ip_restriction_default_action = "Deny"
