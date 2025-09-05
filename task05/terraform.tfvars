@@ -7,8 +7,8 @@ resource_groups = {
 }
 
 app_service_plans = {
-  asp1 = { name = "cmaz-bc3d1hyo-mod5-asp-01", rg_key = "rg1", location = "West Europe", sku_name = "P0v3", capacity = 2, os_type = "Windows" }
-  asp2 = { name = "cmaz-bc3d1hyo-mod5-asp-02", rg_key = "rg2", location = "North Europe", sku_name = "P1v3", capacity = 1, os_type = "Windows" }
+  asp1 = { name="cmaz-bc3d1hyo-mod5-asp-01", rg_key="rg1", location="westeurope", tier="PremiumV3", size="P0v3", capacity=2, os_type="Windows" }
+  asp2 = { name="cmaz-bc3d1hyo-mod5-asp-02", rg_key="rg2", location="northeurope", tier="PremiumV3", size="P1v3", capacity=1, os_type="Windows" }
 }
 
 web_apps = {
