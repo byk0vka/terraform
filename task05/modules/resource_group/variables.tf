@@ -1,14 +1,14 @@
 variable "name" {
-description = "Resource Group name"
-type = string
+  description = "Resource Group name"
+  type        = string
 }
 
 variable "location" {
-description = "Azure region for the Resource Group"
-type = string
+  description = "Azure region for the Resource Group"
+  type        = string
 }
 
 variable "tags" {
-description = "Tags to apply to the Resource Group"
-type = map(string)
+  description = "Tags to apply to the Resource Group"
+  type        = map(string)
 }
