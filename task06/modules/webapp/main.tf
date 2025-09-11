@@ -13,6 +13,7 @@ resource "azurerm_linux_web_app" "linux" {
   service_plan_id     = azurerm_service_plan.service_plan.id
   resource_group_name = var.resource_group_name
   https_only          = false
+  tags                = var.tags
 
   app_settings = {
     "SQL_CONNECTION_STRING" = var.sql_connection_string
