@@ -1,35 +1,44 @@
 variable "name_prefix" {
-  type = string
+  type        = string
+  description = "opcikvb"
 }
 
 variable "location" {
-  type = string
+  type        = string
+  description = "aasdasdwqwqwq"
 }
 
 variable "login_secret_name" {
-  type = string
+  type        = string
+  description = "iuyireterterter"
 }
 
 variable "password_secret_name" {
-  type = string
+  type        = string
+  description = "ewrwerwerwe"
 }
 
 variable "firewall_name" {
-  type = string
+  type        = string
+  description = "1231qweqweqw"
 }
 
 variable "sku_name" {
-  type = string
+  type        = string
+  description = "bnmbvjfhgt"
 }
 
 variable "tags" {
-  type = map(string)
+  type        = map(string)
+  description = "xckjopsj"
 }
 
 variable "verification_ip" {
-  type = string
+  type        = string
+  description = "ioospdfsdf"
 }
 
 variable "administrator_login" {
-  type = string
+  type        = string
+  description = "opdgdfgdfr"
 }

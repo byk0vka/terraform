@@ -1,21 +1,26 @@
 variable "resource_group_name" {
-  type = string
+  type        = string
+  description = "asda"
 }
 
 variable "tags" {
-  type = map(string)
+  type        = map(string)
+  description = "dfgdf"
 }
 
 variable "key_vault_id" {
-  type = string
+  type        = string
+  description = "ertet"
 }
 
 variable "login_secret_name" {
-  type = string
+  type        = string
+  description = "okiogpdg"
 }
 
 variable "password_secret_name" {
-  type = string
+  type        = string
+  description = "trihjort"
 }
 
 variable "sql_server" {
@@ -25,6 +30,7 @@ variable "sql_server" {
     location            = string
     administrator_login = string
   })
+  description = "pjkioptr"
 }
 
 variable "sql_db" {
@@ -33,6 +39,7 @@ variable "sql_db" {
     sku_name    = string
     max_size_gb = number
   })
+  description = "vbnvb"
 }
 
 variable "firewall" {
@@ -40,6 +47,7 @@ variable "firewall" {
     name               = string
     allowed_ip_address = string
   })
+  description = "sdxcz"
 }
 
 variable "allow_azure" {
@@ -47,4 +55,5 @@ variable "allow_azure" {
     name = string
     ips  = string
   })
+  description = "oprtoyr"
 }

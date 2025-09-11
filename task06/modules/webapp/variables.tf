@@ -3,37 +3,46 @@ variable "service_plan" {
     sku_name = string
     os_type  = string
   })
+  description = "oijpioft"
 }
 
 variable "asp_name" {
-  type = string
+  type        = string
+  description = "opikp"
 }
 
 variable "app_name" {
-  type = string
+  type        = string
+  description = "iouperot"
 }
 
 variable "verification_ip" {
-  type = string
+  type        = string
+  description = "oipudri"
 }
 
 variable "tags" {
-  type = map(string)
+  type        = map(string)
+  description = "poodfgd"
 }
 
 variable "resource_group_name" {
-  type = string
+  type        = string
+  description = "iughicvb"
 }
 
 variable "location" {
-  type = string
+  type        = string
+  description = "iuyuioer"
 }
 
 variable "dotnet_version" {
-  type = string
+  type        = string
+  description = "ioerupoidf"
 }
 
 variable "sql_connection_string" {
-  type      = string
-  sensitive = true
+  type        = string
+  sensitive   = true
+  description = "iuhcvbcv"
 }
