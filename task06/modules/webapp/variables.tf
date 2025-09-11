@@ -42,7 +42,7 @@ variable "dotnet_version" {
 }
 
 variable "sql_connection_string" {
+  sensitive = true
   type        = string
-  sensitive   = true
   description = "iuhcvbcv"
 }
