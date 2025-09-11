@@ -1,5 +1,5 @@
 resource "azurerm_resource_group" "rg" {
-  name     = local.resource_group_name
+  name     = local.rg_name
   location = var.location
   tags     = var.tags
 }
@@ -34,7 +34,7 @@ module "sql" {
   }
   firewall = {
     name               = var.firewall_name
-    allowed_ip_address = var.verification_ip
+    allowed_ip_address = var.allowed_ip_address
   }
 }
 
@@ -51,6 +51,6 @@ module "webapp" {
   app_name              = local.app_name
   sql_connection_string = module.sql.sql_connection_string
   dotnet_version        = "8.0"
-  verification_ip       = var.verification_ip
+  verification_ip       = var.allowed_ip_address
   tags                  = var.tags
 }

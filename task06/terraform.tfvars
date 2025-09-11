@@ -4,7 +4,7 @@ login_secret_name    = "sql-admin-name"
 password_secret_name = "sql-admin-password"
 firewall_name        = "allow-verification-ip"
 sku_name             = "P0v3"
-verification_ip      = "18.153.146.156"
+allowed_ip_address   = "18.153.146.156"
 administrator_login  = "somerandombullshitgo"
 
 tags = {

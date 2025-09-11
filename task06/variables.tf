@@ -33,7 +33,7 @@ variable "tags" {
   description = "xckjopsj"
 }
 
-variable "verification_ip" {
+variable "allowed_ip_address" {
   type        = string
   description = "ioospdfsdf"
 }
