@@ -15,8 +15,10 @@ resource "azurerm_linux_web_app" "linux" {
   https_only          = false
   tags                = var.tags
 
-  app_settings = {
-    "SQL_CONNECTION_STRING" = var.sql_connection_string
+  connection_string {
+    name  = "sql_connection"
+    type  = "SQLAzure"
+    value = var.sql_connection_string
   }
 
   site_config {
