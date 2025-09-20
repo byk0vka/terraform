@@ -14,20 +14,20 @@ variable "resource_group_name" {
 }
 
 variable "capacity" {
-  type    = number
-  default = 2
+  type        = number
+  default     = 2
   description = "value"
 }
 
 variable "family" {
-  type    = string
-  default = "C"
+  type        = string
+  default     = "C"
   description = "asda"
 }
 
 variable "sku_name" {
-  type    = string
-  default = "Basic"
+  type        = string
+  default     = "Basic"
   description = "value"
 }
 
@@ -37,14 +37,14 @@ variable "keyvault_id" {
 }
 
 variable "redis_hostname_secret_name" {
-  type    = string
-  default = "redis-hostname"
+  type        = string
+  default     = "redis-hostname"
   description = "value"
 }
 
 variable "redis_primary_key_secret_name" {
-  type    = string
-  default = "redis-primary-key"
+  type        = string
+  default     = "redis-primary-key"
   description = "value"
 }
 

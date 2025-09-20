@@ -1,68 +1,68 @@
 variable "location" {
-  type = string
+  type        = string
   description = "asda"
 }
 
 variable "name" {
-  type = string
+  type        = string
   description = "qweq"
 }
 
 variable "cpu" {
-  type = number
-  default = 1
+  type        = number
+  default     = 1
   description = "1231"
 }
 
 variable "image" {
-  type = string
+  type        = string
   description = "qweqq"
 }
 
 variable "memory" {
-  type = number
-  default = 1.5
+  type        = number
+  default     = 1.5
   description = "number"
 }
 
 variable "resource_group_name" {
-  type = string
+  type        = string
   description = "opfgh"
 }
 
 variable "environment_variables" {
-  type = map(string)
+  type        = map(string)
   description = "asa"
 }
 
 variable "secure_environment_variables" {
-  sensitive = true
-  type = map(string)
+  sensitive   = true
+  type        = map(string)
   description = "asa"
 }
 
 variable "acr_login_server" {
-  type = string
+  type        = string
   description = "value"
 }
 
 variable "acr_admin_username" {
-  type = string
+  type        = string
   description = "value"
 }
 
 variable "acr_admin_password" {
-  sensitive = true
-  type = string
+  sensitive   = true
+  type        = string
   description = "value"
 }
 
 variable "tags" {
-  type = map(string)
+  type        = map(string)
   description = "value"
 }
 
 variable "dns_name_label" {
-  type = string
+  type        = string
   description = "value"
 }

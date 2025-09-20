@@ -1,15 +1,9 @@
-############################################
-# 1) Resource Group
-############################################
 resource "azurerm_resource_group" "rg" {
   name     = local.rg_name
   location = var.location
   tags     = local.common_tags
 }
 
-############################################
-# 2) Key Vault
-############################################
 module "keyvault" {
   source              = "./modules/keyvault"
   name                = local.keyvault_name
@@ -33,33 +27,33 @@ module "acr" {
 }
 
 module "aks" {
-  source                   = "./modules/aks"
-  name                     = local.aks_name
-  location                 = var.location
-  resource_group_name      = azurerm_resource_group.rg.name
-  default_node_pool_name   = "system"
-  default_node_count       = 1
-  node_size                = "Standard_D2ads_v5"
-  os_disk_type             = "Ephemeral"
-  keyvault_id              = module.keyvault.id
-  acr_id                = "/subscriptions/${data.azurerm_client_config.current.subscription_id}/resourceGroups/${azurerm_resource_group.rg.name}/providers/Microsoft.ContainerRegistry/registries/${local.acr_name}"
-  tags                     = local.common_tags
+  source                 = "./modules/aks"
+  name                   = local.aks_name
+  location               = var.location
+  resource_group_name    = azurerm_resource_group.rg.name
+  default_node_pool_name = "system"
+  default_node_count     = 1
+  node_size              = "Standard_D2ads_v5"
+  os_disk_type           = "Ephemeral"
+  keyvault_id            = module.keyvault.id
+  acr_id                 = "/subscriptions/${data.azurerm_client_config.current.subscription_id}/resourceGroups/${azurerm_resource_group.rg.name}/providers/Microsoft.ContainerRegistry/registries/${local.acr_name}"
+  tags                   = local.common_tags
 }
 
 data "azurerm_client_config" "current" {}
 
 module "redis" {
-  source                           = "./modules/redis"
-  name                             = local.redis_name
-  location                         = var.location
-  resource_group_name              = azurerm_resource_group.rg.name
-  capacity                         = 2
-  family                           = "C"
-  sku_name                         = "Basic"
-  keyvault_id                      = module.keyvault.id
-  redis_hostname_secret_name       = "redis-hostname"
-  redis_primary_key_secret_name    = "redis-primary-key"
-  tags                             = local.common_tags
+  source                        = "./modules/redis"
+  name                          = local.redis_name
+  location                      = var.location
+  resource_group_name           = azurerm_resource_group.rg.name
+  capacity                      = 2
+  family                        = "C"
+  sku_name                      = "Basic"
+  keyvault_id                   = module.keyvault.id
+  redis_hostname_secret_name    = "redis-hostname"
+  redis_primary_key_secret_name = "redis-primary-key"
+  tags                          = local.common_tags
 }
 
 data "azurerm_key_vault_secret" "redis_hostname" {
@@ -75,21 +69,21 @@ data "azurerm_key_vault_secret" "redis_primary_key" {
 }
 
 module "aci" {
-  source               = "./modules/aci"
-  name                 = local.aci_name
-  location             = var.location
-  resource_group_name  = azurerm_resource_group.rg.name
-  dns_name_label       = replace(local.aci_name, "_", "-")
-  image                = "${module.acr.login_server}/${local.image_name}:latest"
+  source              = "./modules/aci"
+  name                = local.aci_name
+  location            = var.location
+  resource_group_name = azurerm_resource_group.rg.name
+  dns_name_label      = replace(local.aci_name, "_", "-")
+  image               = "${module.acr.login_server}/${local.image_name}:latest"
 
-  acr_login_server     = module.acr.login_server
-  acr_admin_username   = module.acr.admin_username
-  acr_admin_password   = module.acr.admin_password
+  acr_login_server   = module.acr.login_server
+  acr_admin_username = module.acr.admin_username
+  acr_admin_password = module.acr.admin_password
 
   environment_variables = {
     CREATOR        = "ACI"
     REDIS_PORT     = "6380"
-    REDIS_SSL_MODE = "True"
+    REDIS_SSL_MODE = "true"
   }
 
   secure_environment_variables = {
@@ -107,32 +101,32 @@ module "aci" {
 
 resource "kubectl_manifest" "spc" {
   yaml_body = templatefile("${path.module}/k8s-manifests/secret-provider.yaml.tftpl", {
-    spc_name                 = "spc-redis"
-    kubelet_client_id        = module.aks.kubelet_client_id
-    keyvault_name            = module.keyvault.name
-    tenant_id                = module.aks.tenant_id
-    redis_hostname_secret    = "redis-hostname"
-    redis_primary_key_secret = "redis-primary-key"
-    redis_k8s_secret_name    = "redis-secrets"
+    aks_kv_access_identity_id  = module.aks.kubelet_client_id
+    kv_name                    = module.keyvault.name
+    tenant_id                  = module.aks.tenant_id
+    redis_url_secret_name      = "redis-hostname"
+    redis_password_secret_name = "redis-primary-key"
   })
 
-  wait = true
-
+  wait       = true
   depends_on = [module.aks]
 }
 
 resource "kubectl_manifest" "deployment" {
   yaml_body = templatefile("${path.module}/k8s-manifests/deployment.yaml.tftpl", {
-    app_name                 = local.app_name
-    image                    = "${module.acr.login_server}/${local.image_name}:latest"
-    container_port           = 80
-    spc_name                 = "spc-redis"
-    redis_k8s_secret_name    = "redis-secrets"
-    redis_hostname_secret    = "redis-hostname"
-    redis_primary_key_secret = "redis-primary-key"
+    acr_login_server = module.acr.login_server
+    app_image_name   = local.image_name
+    image_tag        = "latest"
   })
 
   wait = true
+
+  wait_for {
+    field {
+      key   = "status.availableReplicas"
+      value = "1"
+    }
+  }
 
   depends_on = [
     module.aks,
@@ -141,7 +135,6 @@ resource "kubectl_manifest" "deployment" {
   ]
 }
 
-# Service
 resource "kubectl_manifest" "service" {
   yaml_body = file("${path.module}/k8s-manifests/service.yaml")
 

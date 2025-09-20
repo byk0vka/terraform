@@ -22,8 +22,8 @@ variable "git_repo_url" {
 }
 
 variable "git_branch" {
-  type        = string
-  default     = "main"
+  type    = string
+  default = "main"
 }
 
 variable "git_pat" {
