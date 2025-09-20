@@ -42,3 +42,8 @@ variable "acr_id" {
   type = string
   description = "value"
 }
+
+variable "keyvault_id" {
+  type = string
+  description = "value"
+}
