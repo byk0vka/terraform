@@ -12,6 +12,7 @@ resource "azurerm_kubernetes_cluster" "k8s" {
     type                 = "VirtualMachineScaleSets"
     vnet_subnet_id       = null
     orchestrator_version = null
+    os_disk_size_gb      = 30
   }
 
   identity {

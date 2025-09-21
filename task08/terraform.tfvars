@@ -1,5 +1,5 @@
 name_prefix = "cmtr-bc3d1hyo-mod8"
-location    = "eastus"
+location    = "eastus2"
 acr_sku     = "Basic"
 
 # ВАЖНО: укажите ваш репозиторий, содержащий эту структуру (с application/Dockerfile)
